@@ -28,7 +28,7 @@ jobs:
     if: github.event.pull_request.number == 1000 || github.event.pull_request.number == 10000
     runs-on: ubuntu-latest
     steps:
-      - uses: stavares843/emoji-pr-number@main
+      - uses: stavares843/emoji-pr-number@v1
         with:
           numbers: "1000,10000"
           reaction: hooray
