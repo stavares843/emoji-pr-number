@@ -1,0 +1,21 @@
+# Example and self-test. Copy this into .github/workflows/ in your repo.
+# It never checks out or runs code from the pull request.
+name: Emoji PR number
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  react:
+    # Optional: skip starting a runner for other PRs. Keep in sync with `numbers`.
+    if: github.event.pull_request.number == 1000 || github.event.pull_request.number == 10000
+    runs-on: ubuntu-latest
+    steps:
+      - uses: stavares843/emoji-pr-number@main
+        with:
+          numbers: "1000,10000"
+          reaction: hooray

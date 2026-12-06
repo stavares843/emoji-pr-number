@@ -1,0 +1,41 @@
+name: Emoji PR Number
+description: React with an emoji when a pull request hits a milestone number, like 1000 or 10000.
+author: stavares843
+branding:
+  icon: thumbs-up
+  color: yellow
+
+inputs:
+  numbers:
+    description: Comma separated list of PR numbers to celebrate.
+    required: false
+    default: "1000,10000"
+  every:
+    description: Also celebrate every multiple of this number (for example 500). Empty means off.
+    required: false
+    default: ""
+  reaction:
+    description: "Reaction to add. One of: +1, -1, laugh, confused, heart, hooray, rocket, eyes."
+    required: false
+    default: hooray
+  github-token:
+    description: Token used to add the reaction. Needs pull-requests write access.
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  matched:
+    description: "\"true\" if the PR number matched and the reaction was added, otherwise \"false\"."
+    value: ${{ steps.react.outputs.matched }}
+
+runs:
+  using: composite
+  steps:
+    - id: react
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        INPUT_NUMBERS: ${{ inputs.numbers }}
+        INPUT_EVERY: ${{ inputs.every }}
+        INPUT_REACTION: ${{ inputs.reaction }}
+      run: '"$GITHUB_ACTION_PATH/entrypoint.sh"'
